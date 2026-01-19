@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      The <title> appears in the browser tab.
+      Child templates can replace the content of this block.
+    -->
+    <title>{% block title %}Simple Notes App{% endblock %}</title>
+
+    <!--
+      Link to our CSS file inside the "static" folder.
+      url_for("static", filename="style.css") tells Flask to generate
+      the correct URL for that file.
+    -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!--
+      A simple header that appears on every page.
+      Child templates will be rendered inside the <main> section below.
+    -->
+    <header class="site-header">
+      <h1>Simple Flask Notes App</h1>
+    </header>
+
+    <main class="content">
+      <!--
+        This is where each page puts its specific content.
+        "block content" will be defined in child templates like index.html.
+      -->
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with Flask, SQLite, and a bit of CSS.</p>
+    </footer>
+  </body>
+</html>
+

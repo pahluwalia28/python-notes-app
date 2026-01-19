@@ -1,0 +1,35 @@
+{# 
+  This page lets the user edit ONE note.
+  We reuse the base layout (header/footer) by extending base.html.
+#}
+{% extends "base.html" %}
+
+{% block title %}Edit Note{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h2>Edit note</h2>
+
+    {# 
+      We submit back to the same URL:
+      /edit/<note_id>
+    #}
+    <form method="post" class="note-form">
+      <label for="content">New note text:</label>
+
+      {# 
+        The textarea "name" must match what app.py reads:
+        request.form.get("content")
+      #}
+      <textarea id="content" name="content" rows="3" required>{{ note["content"] }}</textarea>
+
+      <div class="actions-row">
+        <button type="submit">Save changes</button>
+
+        {# A simple "cancel" link that goes back home without saving #}
+        <a class="button-link" href="{{ url_for('index') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
